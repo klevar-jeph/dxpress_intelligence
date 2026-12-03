@@ -2,7 +2,7 @@
 
 ## Project status
 
-Greenfield Phase One corporate website. Milestone 2 was approved after the revised motion review. Milestone 3 is implemented: Platform, Solutions overview and all eight solution pages, Industries and Domiciliary Care, About, Integrations, Trust & Security and Partnerships. Do not implement Milestone 4 conversion/resources functionality or publish production legal pages without founder approval.
+Greenfield Phase One corporate website. Milestone 2 was approved after the revised motion review. Milestone 3 is implemented: Platform, Solutions overview and all eight solution pages, Industries and Domiciliary Care, About, Integrations, Trust & Security and Partnerships. Milestones 4–6 are implemented and verified: resource centre (Insights/FAQ), conversion routes and enquiry pipeline, draft legal pages, cookie consent, sitemap/robots/canonical SEO, and handover documentation in `docs/milestone-6-handover.md`. Publication remains blocked on founder approval of the legal drafts and provider credentials. Do not implement further conversion/resources functionality or publish production legal pages without founder approval.
 
 ## Sources of truth
 
