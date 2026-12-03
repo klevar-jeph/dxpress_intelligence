@@ -1,0 +1,25 @@
+# dependencies and builds
+node_modules/
+.venv/
+.next/
+out/
+
+# testing
+coverage/
+playwright-report/
+test-results/
+artifacts/
+
+# local configuration
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# system files
+.DS_Store
+Thumbs.db
+*.tsbuildinfo
+
+# extracted document text is a local reference, not website content
+reference/*.txt
