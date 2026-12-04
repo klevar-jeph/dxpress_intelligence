@@ -15,6 +15,11 @@ artifacts/
 .env.local
 .env.*.local
 !.env.example
+.dev.vars
+
+# cloudflare opennext build output
+.open-next/
+.wrangler/
 
 # system files
 .DS_Store

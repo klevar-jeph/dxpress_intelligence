@@ -64,6 +64,17 @@ npm.cmd run test:e2e   # Playwright suite (starts dev server automatically)
 
 Copy `.env.example` to `.env.local` and fill in approved values. Never commit `.env.local` (already gitignored).
 
+## 3a. Cloudflare deployment (Workers, not Pages)
+
+The site targets Cloudflare **Workers** via the OpenNext adapter (`@opennextjs/cloudflare`). Cloudflare's Next.js adapter for Pages (`@cloudflare/next-on-pages`) is deprecated and archived, and the site is not a static export because of `POST /api/enquiry`.
+
+- Config: `wrangler.jsonc` (Worker name `dxpress-intelligence`, `nodejs_compat`, static assets from `.open-next/assets`), `open-next.config.ts`, `public/_headers` (immutable caching for `/_next/static/*`).
+- Commands: `npm.cmd run preview` (build + run the real Worker locally), `npm.cmd run deploy` (build + deploy), `npm.cmd run upload` (upload without serving, for gradual rollouts).
+- Domain: DNS is already on Cloudflare nameservers with imported records, so a custom domain can be attached to the Worker in the dashboard (`dxpress-intelligence.<your-zone>` or the root/apex as preferred).
+- Environment: `NEXT_PUBLIC_*` values are build-time (Workers Builds → Build variables); server-side keys are runtime secrets (`wrangler secret put`).
+- Rate limiting: the in-memory fallback is per-Worker-isolate, so `UPSTASH_REDIS_REST_URL`/`UPSTASH_REDIS_REST_TOKEN` should be configured before launch.
+- CI: connect the GitHub repository to Workers Builds; configure it to run `npm.cmd run lint`, `npm.cmd run typecheck` and `npm.cmd run build` before deploying.
+
 ## 5. Known limitations / deliberately deferred
 
 - No live provider integrations until credentials are approved (honest unconfigured states in place).

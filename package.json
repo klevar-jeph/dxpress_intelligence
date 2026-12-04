@@ -8,11 +8,16 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
+    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "upload": "opennextjs-cloudflare build && opennextjs-cloudflare upload",
+    "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
     "test:e2e": "set PLAYWRIGHT_BROWSERS_PATH=0&& playwright test",
     "record:experience": "set PLAYWRIGHT_BROWSERS_PATH=0&& node scripts/record-experience.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "7.0.10",
+    "@opennextjs/cloudflare": "^1.20.19",
     "gsap": "3.15.1",
     "lucide-react": "1.84.0",
     "next": "16.4.6",
@@ -31,6 +36,7 @@
     "eslint": "9.39.5",
     "eslint-config-next": "16.4.6",
     "tailwindcss": "4.3.5",
-    "typescript": "6.0.2"
+    "typescript": "6.0.2",
+    "wrangler": "^4.171.0"
   }
 }
