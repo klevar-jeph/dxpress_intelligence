@@ -1,5 +1,5 @@
 import { createPageMetadata } from "@/lib/seo/metadata";
-import { AlertTriangle, Building2, MessageSquare, ShieldAlert } from "lucide-react";
+import { Building2, MessageSquare, ShieldAlert } from "lucide-react";
 import { StandardPageHero } from "@/components/sections/standard-page-hero";
 import { EnquiryForm } from "@/components/forms/enquiry-form";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -28,13 +28,6 @@ export default function ContactPage() {
           <div className="mt-7 flex items-center gap-3 border-t border-white/10 pt-5 text-xs text-slate-400"><Building2 aria-hidden="true" className="size-4 text-mint" />Independent domiciliary care providers in England are the initial focus.</div>
         </div>
       </StandardPageHero>
-
-      <section className="bg-amber-50 py-6">
-        <div className="shell flex gap-3 rounded-xl border border-amber-200 bg-white p-4 text-sm leading-7 text-amber-950" role="note" data-reveal>
-          <AlertTriangle aria-hidden="true" className="mt-1 size-5 shrink-0 text-amber-700" />
-          <p><strong>Please do not include employee records, patient information, identity documents or sensitive personal information.</strong></p>
-        </div>
-      </section>
 
       <section className="section-pad bg-platinum">
         <div className="shell grid gap-12 lg:grid-cols-[.8fr_1.2fr] lg:gap-16">
