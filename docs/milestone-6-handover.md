@@ -28,7 +28,7 @@ Milestone 5 (forms, security, legal and SEO utility):
 - Honest states only: 503 when HubSpot is unconfigured, 207 when email delivery is partial, 400/413/415/429 as appropriate. No simulated success anywhere.
 - Draft legal pages: `/privacy`, `/cookies`, `/terms`, `/accessibility`, each carrying an internal-approval notice.
 - Cookie consent stores real preferences in `localStorage` (`dxpress-cookie-consent-v1`); no optional analytics or marketing script is loaded because none is approved.
-- SEO: per-route canonical metadata (`lib/seo/metadata.ts`), `app/sitemap.ts`, `app/robots.ts` (noindex by default), `app/opengraph-image.tsx`, `app/twitter-image.tsx`, `.env.example`.
+- SEO: per-route canonical metadata (`lib/seo/metadata.ts`), `app/sitemap.ts`, `app/robots.ts` (noindex by default), `app/opengraph-image.png`, `app/twitter-image.png`, `.env.example`.
 - Custom `/404` and `/maintenance` pages.
 
 ## 2. Verification results (3 December 2026)
