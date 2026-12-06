@@ -239,8 +239,11 @@ export function EnquiryForm({
         <div>
           <label className={labelClass} htmlFor="locations">Locations <span className="font-semibold text-slate-600">(optional)</span></label>
           <select id="locations" {...register("locations")} className={fieldClass} defaultValue="">
-            <option value="">Select locations</option>
-            {locationCounts.map((count) => <option key={count} value={count}>{count.replace("over-15", "Over 15")}</option>)}
+            <option value="">Select how many locations</option>
+            {locationCounts.map((count) => {
+              const range = count === "over-15" ? "Over 15" : count.replace("-", "–");
+              return <option key={count} value={count}>{range === "1" ? "1 location" : `${range} locations`}</option>;
+            })}
           </select>
         </div>
       </div>

@@ -11,9 +11,10 @@
   "observability": {
     "enabled": true
   },
-  // Custom domain route: the apex serves this Worker (zone is in this account).
-  // Takes effect on the next `npm.cmd run deploy`.
-  "routes": [{ "pattern": "dxpressintelligence.com", "custom_domain": true }],
+  // Standard Worker route (proxied apex A records already exist in this zone —
+  // a custom_domain attach is rejected while they do [code 100117], and a route
+  // intercepts proxied hostnames before the parked origin is ever reached).
+  "routes": [{ "pattern": "dxpressintelligence.com/*", "zone_name": "dxpressintelligence.com" }],
   // Runtime hostname allowlist for Turnstile siteverify (production: no loopback).
   // TURNSTILE_SECRET itself is delivered as a Worker secret before launch.
   "vars": {
