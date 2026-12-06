@@ -16,11 +16,13 @@ type SubmissionState =
 type TurnstileApi = {
   render: (element: HTMLElement, options: {
     sitekey: string;
+    action?: string;
     callback: (token: string) => void;
     "expired-callback": () => void;
     theme?: "light" | "dark";
   }) => string;
   remove: (widgetId: string) => void;
+  reset: (widgetId?: string) => void;
 };
 
 declare global {
@@ -60,6 +62,7 @@ export function EnquiryForm({
   const [startedAt] = useState(() => Date.now());
   const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
   const turnstileContainerRef = useRef<HTMLDivElement>(null);
+  const widgetIdRef = useRef<string | undefined>(undefined);
 
   const {
     register,
@@ -87,12 +90,12 @@ export function EnquiryForm({
   useEffect(() => {
     if (!turnstileSiteKey || !turnstileContainerRef.current) return;
     const container = turnstileContainerRef.current;
-    let widgetId: string | undefined;
 
     const renderWidget = () => {
-      if (!window.turnstile || widgetId) return;
-      widgetId = window.turnstile.render(container, {
+      if (!window.turnstile || widgetIdRef.current) return;
+      widgetIdRef.current = window.turnstile.render(container, {
         sitekey: turnstileSiteKey,
+        action: "enquiry",
         theme: "light",
         callback: (token) => setValue("turnstileToken", token, { shouldValidate: true }),
         "expired-callback": () => setValue("turnstileToken", ""),
@@ -113,12 +116,14 @@ export function EnquiryForm({
     }
 
     return () => {
-      if (widgetId && window.turnstile) window.turnstile.remove(widgetId);
+      if (widgetIdRef.current && window.turnstile) window.turnstile.remove(widgetIdRef.current);
+      widgetIdRef.current = undefined;
     };
   }, [setValue, turnstileSiteKey]);
 
   const onSubmit = handleSubmit(async (values) => {
     setState({ type: "submitting" });
+    let succeeded = false;
     try {
       const response = await fetch("/api/enquiry", {
         method: "POST",
@@ -138,9 +143,17 @@ export function EnquiryForm({
         return;
       }
 
+      succeeded = true;
       setState({ type: "success", message: result.message ?? "Thank you. Your enquiry has been received." });
     } catch {
       setState({ type: "error", message: "We couldn’t submit your enquiry. Please try again." });
+    } finally {
+      // The token is single-use: after any failed attempt reset the widget so
+      // the next submission always carries a fresh token.
+      if (!succeeded) {
+        setValue("turnstileToken", "");
+        if (window.turnstile && widgetIdRef.current) window.turnstile.reset(widgetIdRef.current);
+      }
     }
   });
 

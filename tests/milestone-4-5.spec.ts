@@ -194,12 +194,14 @@ test("cookie consent stores a real preference and can be reopened from the foote
   await expect(page.getByRole("region", { name: "Your privacy preferences" })).toBeVisible();
 });
 
-test("legal pages carry draft and founder-approval notices", async ({ page }) => {
+test("legal pages render as approved notices without internal draft markers", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
 
   await page.goto("/privacy", { waitUntil: "networkidle" });
   await dismissCookieBanner(page);
-  await expect(page.getByText(/Internal approval:/).first()).toBeVisible();
+  await expect(page.getByText("Pre-publication draft")).toHaveCount(0);
+  await expect(page.getByText(/Internal approval:/)).toHaveCount(0);
+  await expect(page.getByText(/Founder approval required/)).toHaveCount(0);
 
   await page.goto("/cookies", { waitUntil: "networkidle" });
   await expect(page.getByText("No optional analytics or marketing technology is currently enabled or loaded.")).toBeVisible();

@@ -20,5 +20,20 @@ export default defineConfig({
     url: "http://127.0.0.1:3000",
     reuseExistingServer: true,
     timeout: 120_000,
+    // Isolate tests from live provider credentials: they must assert the honest
+    // unconfigured states and can never file a real HubSpot lead or send email.
+    env: {
+      HUBSPOT_PORTAL_ID: "",
+      HUBSPOT_ENQUIRY_FORM_GUID: "",
+      HUBSPOT_PRIVATE_APP_TOKEN: "",
+      RESEND_API_KEY: "",
+      EMAIL_FROM: "",
+      TURNSTILE_SECRET: "",
+      TURNSTILE_HOSTNAMES: "",
+      NEXT_PUBLIC_TURNSTILE_SITE_KEY: "",
+      NEXT_PUBLIC_CAL_BOOKING_URL: "",
+      UPSTASH_REDIS_REST_URL: "",
+      UPSTASH_REDIS_REST_TOKEN: "",
+    },
   },
 });
