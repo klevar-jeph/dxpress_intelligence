@@ -28,7 +28,7 @@ export default function AboutPage() {
         badge="DXPRESS Intelligence · Under DXPRESS LIMITED"
         title="Building intelligence for more resilient organisations."
         titleLines={["Building intelligence for", "more resilient organisations."]}
-        summary="DXPRESS Intelligence is a technology initiative under DXPRESS LIMITED, focused on workforce readiness, operational continuity and management assurance. We are developing a connected approach to identify emerging concerns, understand potential consequences and take preventive action."
+        summary="DXPRESS Intelligence is a trading name of DXPRESS LIMITED, focused on workforce readiness, operational continuity and management assurance. We are developing a connected approach to identify emerging concerns, understand potential consequences and take preventive action."
         actions={<ButtonLink href="#about-conversation">Contact Our Team</ButtonLink>}
       >
         <div className="rounded-2xl border border-white/15 bg-white/[0.06] p-6 sm:p-8" data-hero-visual>

@@ -105,7 +105,7 @@ export function SiteFooter() {
           </a>
         </div>
         <div className="flex flex-col gap-3 pt-7 text-xs leading-5 text-slate-400 sm:flex-row sm:items-center sm:justify-between">
-          <p>DXPRESS Intelligence is a technology initiative under DXPRESS LIMITED.</p>
+          <p>DXPRESS Intelligence is a trading name of DXPRESS LIMITED, registered in England and Wales (company number 13465555).</p>
           <p>© 2026 DXPRESS LIMITED. All rights reserved.</p>
         </div>
       </Container>

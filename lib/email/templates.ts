@@ -49,7 +49,7 @@ ${body}
 </td></tr>
 <tr><td style="background:#0b1f33;padding:22px 32px;">
 <p style="margin:0;font-family:${FONT};font-size:13px;font-weight:800;letter-spacing:0.14em;color:#5eead4;">PREDICT. PREVENT. PROTECT.</p>
-<p style="margin:10px 0 0;font-family:${FONT};font-size:11px;line-height:1.7;color:#94a3b8;">DXPRESS Intelligence is a trading brand of DXPRESS LIMITED. &copy; 2026 DXPRESS LIMITED. All rights reserved.<br><a href="https://dxpressintelligence.com" style="color:#5eead4;text-decoration:underline;">dxpressintelligence.com</a></p>
+<p style="margin:10px 0 0;font-family:${FONT};font-size:11px;line-height:1.7;color:#94a3b8;">DXPRESS Intelligence is a trading name of DXPRESS LIMITED, registered in England and Wales (company number 13465555). &copy; 2026 DXPRESS LIMITED. All rights reserved.<br><a href="https://dxpressintelligence.com" style="color:#5eead4;text-decoration:underline;">dxpressintelligence.com</a></p>
 </td></tr>
 </table>
 </td></tr>

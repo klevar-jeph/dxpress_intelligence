@@ -114,7 +114,7 @@ Footer: brand paragraph, tagline, Platform / Industries / Company / Resources / 
 | Forms, booking, confirmations, lead tracking, consent tested | ✅ (tests 13–17 + production lead) |
 | Mobile, browser, keyboard, contrast, performance, broken links tested | 🟡 Chromium automated complete; Safari/Edge/Firefox manual pass outstanding |
 | SEO metadata, sitemap, robots, analytics, social previews checked | 🟡 analytics/Search Console pending founder decision |
-| Verified company details and approved privacy/cookie/terms/accessibility pages | 🟡 pages approved; registered particulars (company number, office) still to be confirmed in the notices |
+| Verified company details and approved privacy/cookie/terms/accessibility pages | ✅ pages approved; registered particulars published in the footer, privacy, cookie and terms notices (company no. 13465555, incorporated 18 June 2021, registered office in Wellingborough) |
 | HTTPS, access controls, backups, email authentication, ownership verified | ✅ |
 | No public prices, payment processing, testimonials, customer logos, certification claims | ✅ (tests 8, 23) |
 | Costs/maintenance agreed; founder written launch approval obtained | 🟡 approval gate outstanding |
@@ -126,7 +126,8 @@ Footer: brand paragraph, tagline, Platform / Industries / Company / Resources / 
 3. **Analytics provider** — cookie banner currently and honestly reports that no optional technology is loaded.
 4. **"Subscribe to Insights"** — implement a newsletter flow or drop the brief requirement.
 5. **LinkedIn company URL** — add to footer Connect when it exists.
-6. **Registered particulars** in the legal notices (company number, registered office, ICO position).
+6. **ICO registration and official contact email** — registered particulars are now published in the legal notices. No ICO registration for DXPRESS LIMITED was found in public search (checked 7 December 2026); the register itself blocks automated checks, so verify manually at ico.org.uk and complete registration if required. Confirm the `hello@dxpressintelligence.com` mailbox exists before publishing it as the official contact address.
 7. **Manual browser pass** (Safari, Edge, Firefox) and optional `www` redirect.
 8. **Keyword research and article regulatory review** (brief requires external validation).
 9. **CMS expectation** — confirm that founder content edits happen through the repository for Phase One.
+10. **Company SIC codes** — review the codes registered at Companies House so they reflect the new software and technology activities.

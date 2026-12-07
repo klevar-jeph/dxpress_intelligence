@@ -16,6 +16,7 @@ export default function CookiesPage() {
       titleLines={["Cookie Notice"]}
       summary="Explaining cookies, similar technologies and the website’s consent controls."
     >
+      <p>This website is operated by DXPRESS LIMITED, registered in England and Wales under company number 13465555 and incorporated on 18 June 2021, with its registered office at 59 Irthlingborough Road East, Wellingborough, Northamptonshire, NN8 1GP, United Kingdom. DXPRESS Intelligence is a trading name of DXPRESS LIMITED.</p>
       <p>Your privacy preferences. We use essential technologies to operate and protect this website. With your permission, we may use optional technologies to understand usage and improve your experience.</p>
       <p>Cookies and similar technologies support functionality, security and other services. Essential technologies may be necessary to provide requested functionality. Optional technologies will be subject to consent where required.</p>
       <h2 className="font-heading text-2xl font-bold text-navy">Current website technologies</h2>
